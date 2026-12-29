@@ -1,10 +1,68 @@
 /**
- * Galleon Planisphere - Main Entry Point
+ * Galleon Planisphere - Main Entry Point & Rendering System
  */
 
-document.addEventListener("DOMContentLoaded", () => {
-  const app = document.getElementById("app");
-  if (!app) return;
+const CANVAS_BG_COLOR = "#060b19";
 
-  console.log("Galleon Planisphere initialized.");
+const renderer = {
+  canvas: null,
+  ctx: null,
+  width: 0,
+  height: 0,
+  lastTime: 0,
+
+  init(canvasId) {
+    this.canvas = document.getElementById(canvasId);
+    if (!this.canvas) {
+      throw new Error(`Canvas element #${canvasId} not found.`);
+    }
+
+    this.ctx = this.canvas.getContext("2d");
+    if (!this.ctx) {
+      throw new Error("2D rendering context is not supported.");
+    }
+
+    this.resize();
+    window.addEventListener("resize", () => this.resize());
+
+    this.lastTime = performance.now();
+    requestAnimationFrame((time) => this.loop(time));
+  },
+
+  resize() {
+    const container = this.canvas.parentElement;
+    if (!container) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    this.width = container.clientWidth;
+    this.height = container.clientHeight;
+
+    this.canvas.width = Math.floor(this.width * dpr);
+    this.canvas.height = Math.floor(this.height * dpr);
+    this.canvas.style.width = `${this.width}px`;
+    this.canvas.style.height = `${this.height}px`;
+
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  },
+
+  clear() {
+    this.ctx.fillStyle = CANVAS_BG_COLOR;
+    this.ctx.fillRect(0, 0, this.width, this.height);
+  },
+
+  render(_deltaTime) {
+    this.clear();
+  },
+
+  loop(currentTime) {
+    const deltaTime = (currentTime - this.lastTime) / 1000;
+    this.lastTime = currentTime;
+
+    this.render(deltaTime);
+    requestAnimationFrame((time) => this.loop(time));
+  },
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderer.init("game-canvas");
 });
