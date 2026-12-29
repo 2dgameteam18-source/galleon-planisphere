@@ -23,7 +23,11 @@ const renderer = {
     }
 
     this.resize();
-    window.addEventListener("resize", () => this.resize());
+    background.init(this.width, this.height);
+    window.addEventListener("resize", () => {
+      this.resize();
+      background.init(this.width, this.height);
+    });
 
     this.lastTime = performance.now();
     requestAnimationFrame((time) => this.loop(time));
@@ -50,8 +54,10 @@ const renderer = {
     this.ctx.fillRect(0, 0, this.width, this.height);
   },
 
-  render(_deltaTime) {
+  render(deltaTime) {
     this.clear();
+    background.update(deltaTime, this.width, this.height);
+    background.render(this.ctx, this.width, this.height);
   },
 
   loop(currentTime) {
