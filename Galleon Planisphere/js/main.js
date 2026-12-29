@@ -26,6 +26,7 @@ const renderer = {
     background.init(this.width, this.height);
     planisphere.init(this.width, this.height);
     portal.init(this.width, this.height);
+    ballastManager.init(this.width, this.height);
     level1.init(this.width, this.height);
     player.init(this.width, this.height);
     input.init(this.canvas);
@@ -35,6 +36,7 @@ const renderer = {
       background.init(this.width, this.height);
       planisphere.init(this.width, this.height);
       portal.init(this.width, this.height);
+      ballastManager.init(this.width, this.height);
       level1.init(this.width, this.height);
       player.init(this.width, this.height);
     });
@@ -72,6 +74,7 @@ const renderer = {
 
     if (gameState.isPlaying()) {
       planisphere.update(deltaTime);
+      ballastManager.update(deltaTime);
       player.update(deltaTime, this.width, this.height, input);
       if (gameState.level === 1) {
         level1.update(deltaTime, player);
@@ -84,6 +87,7 @@ const renderer = {
         level1.render(this.ctx, this.width, this.height);
       }
       planisphere.render(this.ctx);
+      ballastManager.render(this.ctx);
       player.render(this.ctx);
     }
   },
