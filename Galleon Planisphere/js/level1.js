@@ -9,6 +9,9 @@ const level1 = {
   completionTriggered: false,
 
   init(width, height) {
+    if (typeof ballastManager !== "undefined") {
+      ballastManager.setSpeedMultiplier(1);
+    }
     const deckY = height * 0.78 - 12;
     this.shards = [
       { x: width * 0.22, y: deckY - 26, radius: 11, collected: false },

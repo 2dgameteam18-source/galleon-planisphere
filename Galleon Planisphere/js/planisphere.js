@@ -145,8 +145,9 @@ const planisphere = {
     const alignedCount = this.getAlignedCount();
     if (alignedCount === this.rings.length && !this.isSolved) {
       this.solveTimer += deltaTime;
-      if (this.solveTimer >= 0.8) {
+      if (this.solveTimer >= 0.8 && gameState.level > 2) {
         this.isSolved = true;
+        portal.open();
         gameState.complete();
       }
     } else if (alignedCount < this.rings.length) {

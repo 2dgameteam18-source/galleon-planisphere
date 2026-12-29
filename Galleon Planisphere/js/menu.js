@@ -24,7 +24,8 @@ const menu = {
     this.loseCard = document.getElementById("lose-screen");
 
     document.getElementById("btn-start")?.addEventListener("click", () => {
-      gameState.start(this.selectedLevel);
+      gameState.level = this.selectedLevel;
+      gameState.restartLevel();
     });
 
     document.getElementById("btn-levels")?.addEventListener("click", () => {
