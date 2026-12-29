@@ -71,6 +71,9 @@ const renderer = {
     }
 
     if (!gameState.isMenu()) {
+      if (gameState.level === 1) {
+        level1.render(this.ctx, this.width, this.height);
+      }
       planisphere.render(this.ctx);
       player.render(this.ctx);
     }
