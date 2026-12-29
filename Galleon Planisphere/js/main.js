@@ -74,6 +74,7 @@ const renderer = {
     portal.update(deltaTime);
 
     if (gameState.isPlaying()) {
+      hud.update(deltaTime);
       planisphere.update(deltaTime);
       ballastManager.update(deltaTime);
       player.update(deltaTime, this.width, this.height, input);
@@ -95,6 +96,7 @@ const renderer = {
       planisphere.render(this.ctx);
       ballastManager.render(this.ctx);
       player.render(this.ctx);
+      hud.render(this.ctx, this.width);
     }
   },
 
