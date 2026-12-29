@@ -1,0 +1,158 @@
+/**
+ * Galleon Planisphere - Central Star-Wheel Mechanism
+ * Renders concentric rotating puzzle rings with constellation symbols.
+ */
+
+const CONSTELLATION_SYMBOLS = ["✦", "♈", "♉", "♊", "♋", "♌", "♍", "♎"];
+
+const planisphere = {
+  cx: 0,
+  cy: 0,
+  baseRadius: 120,
+  rings: [],
+
+  init(width, height) {
+    this.cx = width * 0.5;
+    this.cy = height * 0.36;
+    this.baseRadius = Math.min(width, height) * 0.23;
+
+    this.rings = [
+      {
+        name: "Outer Ring",
+        radius: this.baseRadius,
+        thickness: 28,
+        angle: 0,
+        speed: 0.12,
+        stroke: "rgba(56, 189, 248, 0.55)",
+        fill: "rgba(15, 23, 42, 0.55)",
+        symbols: CONSTELLATION_SYMBOLS.slice(0, 8),
+      },
+      {
+        name: "Middle Ring",
+        radius: this.baseRadius * 0.72,
+        thickness: 24,
+        angle: Math.PI / 6,
+        speed: -0.18,
+        stroke: "rgba(245, 158, 11, 0.6)",
+        fill: "rgba(30, 41, 59, 0.6)",
+        symbols: CONSTELLATION_SYMBOLS.slice(0, 6),
+      },
+      {
+        name: "Inner Ring",
+        radius: this.baseRadius * 0.44,
+        thickness: 20,
+        angle: Math.PI / 3,
+        speed: 0.25,
+        stroke: "rgba(167, 139, 250, 0.65)",
+        fill: "rgba(15, 23, 42, 0.7)",
+        symbols: CONSTELLATION_SYMBOLS.slice(0, 4),
+      },
+    ];
+  },
+
+  update(deltaTime) {
+    for (const ring of this.rings) {
+      ring.angle = (ring.angle + ring.speed * deltaTime) % (Math.PI * 2);
+    }
+  },
+
+  render(ctx) {
+    ctx.save();
+    ctx.translate(this.cx, this.cy);
+
+    // Outer celestial aura
+    const aura = ctx.createRadialGradient(0, 0, this.baseRadius * 0.2, 0, 0, this.baseRadius * 1.25);
+    aura.addColorStop(0, "rgba(56, 189, 248, 0.15)");
+    aura.addColorStop(1, "rgba(56, 189, 248, 0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, 0, this.baseRadius * 1.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Render each rotating puzzle ring
+    for (const ring of this.rings) {
+      this.drawRing(ctx, ring);
+    }
+
+    // Central star-wheel hub
+    this.drawCenterHub(ctx);
+
+    ctx.restore();
+  },
+
+  drawRing(ctx, ring) {
+    ctx.save();
+    ctx.rotate(ring.angle);
+
+    // Ring band
+    ctx.strokeStyle = ring.fill;
+    ctx.lineWidth = ring.thickness;
+    ctx.beginPath();
+    ctx.arc(0, 0, ring.radius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Ring borders
+    ctx.strokeStyle = ring.stroke;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, ring.radius + ring.thickness / 2, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(0, 0, ring.radius - ring.thickness / 2, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Constellation symbols & divider ticks
+    const count = ring.symbols.length;
+    const step = (Math.PI * 2) / count;
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `${Math.max(12, Math.floor(ring.thickness * 0.58))}px serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    for (let i = 0; i < count; i++) {
+      const theta = i * step;
+
+      // Radial tick mark
+      const innerR = ring.radius - ring.thickness / 2;
+      const outerR = ring.radius + ring.thickness / 2;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(theta - step / 2) * innerR, Math.sin(theta - step / 2) * innerR);
+      ctx.lineTo(Math.cos(theta - step / 2) * outerR, Math.sin(theta - step / 2) * outerR);
+      ctx.stroke();
+
+      // Constellation symbol
+      const sx = Math.cos(theta) * ring.radius;
+      const sy = Math.sin(theta) * ring.radius;
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(theta + Math.PI / 2);
+      ctx.fillText(ring.symbols[i], 0, 0);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  },
+
+  drawCenterHub(ctx) {
+    const hubRadius = this.baseRadius * 0.2;
+
+    ctx.fillStyle = "#0f172a";
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, hubRadius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Glowing star core
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `${Math.max(16, Math.floor(hubRadius * 0.95))}px serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("✦", 0, 1);
+  },
+};

@@ -24,12 +24,14 @@ const renderer = {
 
     this.resize();
     background.init(this.width, this.height);
+    planisphere.init(this.width, this.height);
     player.init(this.width, this.height);
     input.init(this.canvas);
     menu.init();
     window.addEventListener("resize", () => {
       this.resize();
       background.init(this.width, this.height);
+      planisphere.init(this.width, this.height);
       player.init(this.width, this.height);
     });
 
@@ -64,10 +66,12 @@ const renderer = {
     background.render(this.ctx, this.width, this.height);
 
     if (gameState.isPlaying()) {
+      planisphere.update(deltaTime);
       player.update(deltaTime, this.width, this.height, input);
     }
 
     if (!gameState.isMenu()) {
+      planisphere.render(this.ctx);
       player.render(this.ctx);
     }
   },
