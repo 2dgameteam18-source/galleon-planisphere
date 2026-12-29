@@ -68,15 +68,30 @@ const planisphere = {
   },
 
   /**
-   * Rotates a ring by one symbol step.
+   * Rotates a ring by one symbol step and transfers synchronized rotation
+   * to its coupled neighbouring gear ring.
    * @param {number} ringIndex
    * @param {number} direction 1 for clockwise, -1 for anticlockwise
    */
   rotateRing(ringIndex, direction) {
     const ring = this.rings[ringIndex];
     if (!ring) return;
+
     const step = (Math.PI * 2) / ring.symbols.length;
     ring.targetAngle += direction * step;
+
+    // Transfer synchronized counter-rotation to neighbouring coupled ring
+    this.transferRotation(ringIndex, direction);
+  },
+
+  transferRotation(sourceIndex, sourceDirection) {
+    const coupledIndex = sourceIndex + 1;
+    const coupledRing = this.rings[coupledIndex];
+    if (!coupledRing) return;
+
+    const coupledStep = (Math.PI * 2) / coupledRing.symbols.length;
+    // Coupled gear rotates in the opposite direction
+    coupledRing.targetAngle += -sourceDirection * coupledStep;
   },
 
   handleMouseMove(x, y) {
@@ -156,6 +171,9 @@ const planisphere = {
       const ring = this.rings[i];
       this.drawRing(ctx, ring, i === this.hoveredRingIndex, this.isRingAligned(ring));
     }
+
+    // Draw gear coupler pins between neighbouring rings
+    this.drawGearCouplers(ctx);
 
     // Top alignment pointer & feedback
     this.drawAlignmentPointer(ctx);
@@ -251,6 +269,29 @@ const planisphere = {
       ctx.restore();
     }
 
+    ctx.restore();
+  },
+
+  drawGearCouplers(ctx) {
+    ctx.save();
+    for (let i = 0; i < this.rings.length - 1; i++) {
+      const outer = this.rings[i];
+      const inner = this.rings[i + 1];
+      const midR = (outer.radius - outer.thickness / 2 + inner.radius + inner.thickness / 2) / 2;
+
+      ctx.fillStyle = "#f59e0b";
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 1.5;
+
+      for (const angle of [0, Math.PI]) {
+        const x = Math.cos(angle) * midR;
+        const y = Math.sin(angle) * midR;
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
     ctx.restore();
   },
 
