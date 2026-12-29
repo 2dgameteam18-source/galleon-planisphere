@@ -24,9 +24,11 @@ const renderer = {
 
     this.resize();
     background.init(this.width, this.height);
+    player.init(this.width, this.height);
     window.addEventListener("resize", () => {
       this.resize();
       background.init(this.width, this.height);
+      player.init(this.width, this.height);
     });
 
     this.lastTime = performance.now();
@@ -58,6 +60,8 @@ const renderer = {
     this.clear();
     background.update(deltaTime, this.width, this.height);
     background.render(this.ctx, this.width, this.height);
+    player.update(deltaTime, this.width);
+    player.render(this.ctx);
   },
 
   loop(currentTime) {
