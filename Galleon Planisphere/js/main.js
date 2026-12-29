@@ -38,6 +38,7 @@ const renderer = {
       portal.init(this.width, this.height);
       ballastManager.init(this.width, this.height);
       level1.init(this.width, this.height);
+      level2.init(this.width, this.height);
       player.init(this.width, this.height);
     });
 
@@ -78,6 +79,8 @@ const renderer = {
       player.update(deltaTime, this.width, this.height, input);
       if (gameState.level === 1) {
         level1.update(deltaTime, player);
+      } else if (gameState.level === 2) {
+        level2.update(deltaTime);
       }
     }
 
@@ -85,6 +88,8 @@ const renderer = {
       portal.render(this.ctx);
       if (gameState.level === 1) {
         level1.render(this.ctx, this.width, this.height);
+      } else if (gameState.level === 2) {
+        level2.render(this.ctx, this.width, this.height);
       }
       planisphere.render(this.ctx);
       ballastManager.render(this.ctx);
