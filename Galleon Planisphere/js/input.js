@@ -32,14 +32,34 @@ const input = {
     });
 
     canvas.addEventListener("mousedown", (e) => {
-      this.mouse.isDown = true;
       this.updateMousePosition(canvas, e);
+
+      if (gameState.isPlaying() && planisphere.handleClick(this.mouse.x, this.mouse.y, e.button === 2 || e.shiftKey)) {
+        return;
+      }
+
+      this.mouse.isDown = true;
       this.mouse.targetX = this.mouse.x;
       this.mouse.targetY = this.mouse.y;
     });
 
+    canvas.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+    });
+
+    canvas.addEventListener("wheel", (e) => {
+      if (!gameState.isPlaying()) return;
+      this.updateMousePosition(canvas, e);
+      if (planisphere.handleWheel(this.mouse.x, this.mouse.y, e.deltaY)) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
     canvas.addEventListener("mousemove", (e) => {
       this.updateMousePosition(canvas, e);
+      if (gameState.isPlaying()) {
+        planisphere.handleMouseMove(this.mouse.x, this.mouse.y);
+      }
       if (this.mouse.isDown) {
         this.mouse.targetX = this.mouse.x;
         this.mouse.targetY = this.mouse.y;

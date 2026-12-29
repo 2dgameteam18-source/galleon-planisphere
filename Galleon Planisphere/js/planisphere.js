@@ -1,6 +1,6 @@
 /**
  * Galleon Planisphere - Central Star-Wheel Mechanism
- * Renders concentric rotating puzzle rings with constellation symbols.
+ * Supports smooth clockwise/anticlockwise rotation and mouse-based ring interaction.
  */
 
 const CONSTELLATION_SYMBOLS = ["✦", "♈", "♉", "♊", "♋", "♌", "♍", "♎"];
@@ -10,6 +10,7 @@ const planisphere = {
   cy: 0,
   baseRadius: 120,
   rings: [],
+  hoveredRingIndex: -1,
 
   init(width, height) {
     this.cx = width * 0.5;
@@ -22,7 +23,7 @@ const planisphere = {
         radius: this.baseRadius,
         thickness: 28,
         angle: 0,
-        speed: 0.12,
+        targetAngle: 0,
         stroke: "rgba(56, 189, 248, 0.55)",
         fill: "rgba(15, 23, 42, 0.55)",
         symbols: CONSTELLATION_SYMBOLS.slice(0, 8),
@@ -32,7 +33,7 @@ const planisphere = {
         radius: this.baseRadius * 0.72,
         thickness: 24,
         angle: Math.PI / 6,
-        speed: -0.18,
+        targetAngle: Math.PI / 6,
         stroke: "rgba(245, 158, 11, 0.6)",
         fill: "rgba(30, 41, 59, 0.6)",
         symbols: CONSTELLATION_SYMBOLS.slice(0, 6),
@@ -42,7 +43,7 @@ const planisphere = {
         radius: this.baseRadius * 0.44,
         thickness: 20,
         angle: Math.PI / 3,
-        speed: 0.25,
+        targetAngle: Math.PI / 3,
         stroke: "rgba(167, 139, 250, 0.65)",
         fill: "rgba(15, 23, 42, 0.7)",
         symbols: CONSTELLATION_SYMBOLS.slice(0, 4),
@@ -50,9 +51,57 @@ const planisphere = {
     ];
   },
 
+  getRingAt(x, y) {
+    const dist = Math.hypot(x - this.cx, y - this.cy);
+    for (let i = 0; i < this.rings.length; i++) {
+      const ring = this.rings[i];
+      if (Math.abs(dist - ring.radius) <= ring.thickness / 2) {
+        return i;
+      }
+    }
+    return -1;
+  },
+
+  /**
+   * Rotates a ring by one symbol step.
+   * @param {number} ringIndex
+   * @param {number} direction 1 for clockwise, -1 for anticlockwise
+   */
+  rotateRing(ringIndex, direction) {
+    const ring = this.rings[ringIndex];
+    if (!ring) return;
+    const step = (Math.PI * 2) / ring.symbols.length;
+    ring.targetAngle += direction * step;
+  },
+
+  handleMouseMove(x, y) {
+    this.hoveredRingIndex = this.getRingAt(x, y);
+  },
+
+  handleClick(x, y, isRightOrShift = false) {
+    const ringIndex = this.getRingAt(x, y);
+    if (ringIndex === -1) return false;
+
+    // Right-click or Shift+click rotates anticlockwise; otherwise clockwise
+    // (or left half anticlockwise, right half clockwise)
+    const direction = isRightOrShift ? -1 : x >= this.cx ? 1 : -1;
+    this.rotateRing(ringIndex, direction);
+    return true;
+  },
+
+  handleWheel(x, y, deltaY) {
+    const ringIndex = this.getRingAt(x, y);
+    if (ringIndex === -1) return false;
+
+    const direction = deltaY > 0 ? 1 : -1;
+    this.rotateRing(ringIndex, direction);
+    return true;
+  },
+
   update(deltaTime) {
+    const smoothing = Math.min(1, deltaTime * 10);
     for (const ring of this.rings) {
-      ring.angle = (ring.angle + ring.speed * deltaTime) % (Math.PI * 2);
+      ring.angle += (ring.targetAngle - ring.angle) * smoothing;
     }
   },
 
@@ -70,8 +119,8 @@ const planisphere = {
     ctx.fill();
 
     // Render each rotating puzzle ring
-    for (const ring of this.rings) {
-      this.drawRing(ctx, ring);
+    for (let i = 0; i < this.rings.length; i++) {
+      this.drawRing(ctx, this.rings[i], i === this.hoveredRingIndex);
     }
 
     // Central star-wheel hub
@@ -80,20 +129,20 @@ const planisphere = {
     ctx.restore();
   },
 
-  drawRing(ctx, ring) {
+  drawRing(ctx, ring, isHovered) {
     ctx.save();
     ctx.rotate(ring.angle);
 
     // Ring band
-    ctx.strokeStyle = ring.fill;
+    ctx.strokeStyle = isHovered ? "rgba(56, 189, 248, 0.28)" : ring.fill;
     ctx.lineWidth = ring.thickness;
     ctx.beginPath();
     ctx.arc(0, 0, ring.radius, 0, Math.PI * 2);
     ctx.stroke();
 
     // Ring borders
-    ctx.strokeStyle = ring.stroke;
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = isHovered ? "#38bdf8" : ring.stroke;
+    ctx.lineWidth = isHovered ? 2.5 : 2;
     ctx.beginPath();
     ctx.arc(0, 0, ring.radius + ring.thickness / 2, 0, Math.PI * 2);
     ctx.stroke();
