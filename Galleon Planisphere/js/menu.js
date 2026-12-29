@@ -12,6 +12,7 @@ const menu = {
   exitCard: null,
   pauseCard: null,
   completedCard: null,
+  loseCard: null,
 
   init() {
     this.overlay = document.getElementById("menu-overlay");
@@ -20,6 +21,7 @@ const menu = {
     this.exitCard = document.getElementById("exit-screen");
     this.pauseCard = document.getElementById("pause-menu");
     this.completedCard = document.getElementById("completed-menu");
+    this.loseCard = document.getElementById("lose-screen");
 
     document.getElementById("btn-start")?.addEventListener("click", () => {
       gameState.start(this.selectedLevel);
@@ -64,6 +66,19 @@ const menu = {
       gameState.toMenu();
     });
 
+    document.getElementById("btn-retry")?.addEventListener("click", () => {
+      player.init(renderer.width, renderer.height);
+      level1.init(renderer.width, renderer.height);
+      level2.init(renderer.width, renderer.height);
+      portal.reset();
+      hud.reset();
+      gameState.start(gameState.level);
+    });
+
+    document.getElementById("btn-lose-menu")?.addEventListener("click", () => {
+      gameState.toMenu();
+    });
+
     document.querySelectorAll(".level-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const level = Number(btn.dataset.level) || 1;
@@ -95,6 +110,8 @@ const menu = {
       this.showScreen("pause");
     } else if (state === GAME_STATES.COMPLETED) {
       this.showScreen("completed");
+    } else if (state === GAME_STATES.GAME_OVER) {
+      this.showScreen("lose");
     } else {
       this.showScreen("main");
     }
@@ -108,6 +125,7 @@ const menu = {
     this.exitCard?.classList.add("hidden");
     this.pauseCard?.classList.add("hidden");
     this.completedCard?.classList.add("hidden");
+    this.loseCard?.classList.add("hidden");
 
     if (screen === "none") {
       this.overlay?.classList.add("hidden");
@@ -121,5 +139,6 @@ const menu = {
     else if (screen === "exit") this.exitCard?.classList.remove("hidden");
     else if (screen === "pause") this.pauseCard?.classList.remove("hidden");
     else if (screen === "completed") this.completedCard?.classList.remove("hidden");
+    else if (screen === "lose") this.loseCard?.classList.remove("hidden");
   },
 };

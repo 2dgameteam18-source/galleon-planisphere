@@ -58,6 +58,9 @@ const collision = {
     if (gameState.level === 2 && typeof level2 !== "undefined") {
       level2.hits++;
       level2.hitFlashTimer = 0.45;
+      if (level2.hits >= 3) {
+        gameState.gameOver();
+      }
     }
 
     return true;

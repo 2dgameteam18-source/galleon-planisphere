@@ -7,6 +7,7 @@ const GAME_STATES = Object.freeze({
   PLAYING: "playing",
   PAUSED: "paused",
   COMPLETED: "completed",
+  GAME_OVER: "game_over",
 });
 
 const gameState = {
@@ -44,6 +45,12 @@ const gameState = {
     }
   },
 
+  gameOver() {
+    if (this.current === GAME_STATES.PLAYING) {
+      this.setState(GAME_STATES.GAME_OVER);
+    }
+  },
+
   toMenu() {
     this.setState(GAME_STATES.MENU);
   },
@@ -62,5 +69,9 @@ const gameState = {
 
   isCompleted() {
     return this.current === GAME_STATES.COMPLETED;
+  },
+
+  isGameOver() {
+    return this.current === GAME_STATES.GAME_OVER;
   },
 };
