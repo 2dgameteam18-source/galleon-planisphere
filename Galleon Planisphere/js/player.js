@@ -12,6 +12,7 @@ const player = {
   speed: 220,
   facing: 1, // 1 = right, -1 = left
   isMoving: false,
+  hitCooldown: 0,
 
   // Sprite animation state
   spriteSheet: null,
@@ -89,6 +90,10 @@ const player = {
   },
 
   update(deltaTime, canvasWidth, canvasHeight, inputState) {
+    if (this.hitCooldown > 0) {
+      this.hitCooldown = Math.max(0, this.hitCooldown - deltaTime);
+    }
+
     let moveX = 0;
     let moveY = 0;
 

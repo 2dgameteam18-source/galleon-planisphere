@@ -77,6 +77,7 @@ const renderer = {
       planisphere.update(deltaTime);
       ballastManager.update(deltaTime);
       player.update(deltaTime, this.width, this.height, input);
+      collision.handlePlayerBallast(player, ballastManager.obstacles);
       if (gameState.level === 1) {
         level1.update(deltaTime, player);
       } else if (gameState.level === 2) {
