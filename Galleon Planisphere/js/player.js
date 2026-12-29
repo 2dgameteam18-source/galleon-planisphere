@@ -88,15 +88,68 @@ const player = {
     return sheet;
   },
 
-  update(deltaTime, canvasWidth) {
+  update(deltaTime, canvasWidth, canvasHeight, inputState) {
+    let moveX = 0;
+    let moveY = 0;
+
+    if (inputState) {
+      if (inputState.isLeft()) moveX -= 1;
+      if (inputState.isRight()) moveX += 1;
+      if (inputState.isUp()) moveY -= 1;
+      if (inputState.isDown()) moveY += 1;
+
+      // Mouse click/drag target movement if no keyboard movement is active
+      if (
+        moveX === 0 &&
+        moveY === 0 &&
+        inputState.mouse.targetX !== null &&
+        inputState.mouse.targetY !== null
+      ) {
+        const centerX = this.x + this.width / 2;
+        const centerY = this.y + this.height / 2;
+        const dx = inputState.mouse.targetX - centerX;
+        const dy = inputState.mouse.targetY - centerY;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 6) {
+          moveX = dx / dist;
+          moveY = dy / dist;
+        } else {
+          inputState.mouse.targetX = null;
+          inputState.mouse.targetY = null;
+        }
+      }
+    }
+
+    // Normalize diagonal keyboard movement
+    const mag = Math.hypot(moveX, moveY);
+    if (mag > 0) {
+      moveX /= mag;
+      moveY /= mag;
+      this.isMoving = true;
+      if (moveX < -0.05) this.facing = -1;
+      else if (moveX > 0.05) this.facing = 1;
+    } else {
+      this.isMoving = false;
+    }
+
+    this.vx = moveX * this.speed;
+    this.vy = moveY * this.speed;
+
     this.x += this.vx * deltaTime;
     this.y += this.vy * deltaTime;
 
-    // Keep player within horizontal canvas bounds
-    if (this.x < 0) this.x = 0;
-    if (this.x + this.width > canvasWidth) {
-      this.x = canvasWidth - this.width;
-    }
+    // Restrict movement within game boundaries (canvas edges & wooden deck floor)
+    const deckTopY = canvasHeight * 0.78 - 12;
+    const minX = 0;
+    const maxX = canvasWidth - this.width;
+    const minY = 0;
+    const maxY = deckTopY - this.height;
+
+    if (this.x < minX) this.x = minX;
+    if (this.x > maxX) this.x = maxX;
+    if (this.y < minY) this.y = minY;
+    if (this.y > maxY) this.y = maxY;
 
     if (this.isMoving) {
       this.frameTimer += deltaTime;
