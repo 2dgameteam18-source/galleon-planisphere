@@ -80,7 +80,7 @@ const renderer = {
       if (gameState.level === 1) {
         level1.update(deltaTime, player);
       } else if (gameState.level === 2) {
-        level2.update(deltaTime);
+        level2.update(deltaTime, player);
       }
     }
 
