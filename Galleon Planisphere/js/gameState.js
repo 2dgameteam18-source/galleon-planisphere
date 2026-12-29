@@ -51,6 +51,19 @@ const gameState = {
     }
   },
 
+  restartLevel() {
+    const w = renderer.width;
+    const h = renderer.height;
+    planisphere.init(w, h);
+    portal.reset();
+    ballastManager.init(w, h);
+    level1.init(w, h);
+    level2.init(w, h);
+    player.init(w, h);
+    hud.reset();
+    this.start(this.level);
+  },
+
   toMenu() {
     this.setState(GAME_STATES.MENU);
   },

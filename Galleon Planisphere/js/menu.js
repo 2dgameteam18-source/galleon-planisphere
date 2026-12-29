@@ -48,8 +48,7 @@ const menu = {
     });
 
     document.getElementById("btn-restart")?.addEventListener("click", () => {
-      player.init(renderer.width, renderer.height);
-      gameState.start(gameState.level);
+      gameState.restartLevel();
     });
 
     document.getElementById("btn-pause-menu")?.addEventListener("click", () => {
@@ -58,8 +57,12 @@ const menu = {
 
     document.getElementById("btn-next-level")?.addEventListener("click", () => {
       const nextLevel = gameState.level < 3 ? gameState.level + 1 : 1;
-      player.init(renderer.width, renderer.height);
-      gameState.start(nextLevel);
+      gameState.level = nextLevel;
+      gameState.restartLevel();
+    });
+
+    document.getElementById("btn-replay-level")?.addEventListener("click", () => {
+      gameState.restartLevel();
     });
 
     document.getElementById("btn-completed-menu")?.addEventListener("click", () => {
@@ -67,12 +70,7 @@ const menu = {
     });
 
     document.getElementById("btn-retry")?.addEventListener("click", () => {
-      player.init(renderer.width, renderer.height);
-      level1.init(renderer.width, renderer.height);
-      level2.init(renderer.width, renderer.height);
-      portal.reset();
-      hud.reset();
-      gameState.start(gameState.level);
+      gameState.restartLevel();
     });
 
     document.getElementById("btn-lose-menu")?.addEventListener("click", () => {
@@ -89,14 +87,16 @@ const menu = {
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.code !== "Escape") return;
-
-      if (gameState.isPlaying()) {
-        gameState.pause();
-      } else if (gameState.isPaused()) {
-        gameState.resume();
-      } else if (this.screen === "levels") {
-        this.showScreen("main");
+      if (e.code === "Escape" || e.code === "KeyP") {
+        if (gameState.isPlaying()) {
+          gameState.pause();
+        } else if (gameState.isPaused()) {
+          gameState.resume();
+        } else if (e.code === "Escape" && this.screen === "levels") {
+          this.showScreen("main");
+        }
+      } else if (e.code === "KeyR" && (gameState.isPlaying() || gameState.isPaused())) {
+        gameState.restartLevel();
       }
     });
 
