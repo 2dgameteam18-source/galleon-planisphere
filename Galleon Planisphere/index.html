@@ -42,12 +42,32 @@
           <button id="btn-return" class="menu-btn primary" type="button">Return to Menu</button>
         </div>
       </section>
+
+      <section id="pause-menu" class="menu-card hidden" aria-label="Pause Menu">
+        <h2 class="menu-title">Paused</h2>
+        <p class="menu-subtitle">Take a breather beneath the waves.</p>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="menu-btn primary" type="button">Resume</button>
+          <button id="btn-restart" class="menu-btn" type="button">Restart Level</button>
+          <button id="btn-pause-menu" class="menu-btn secondary" type="button">Main Menu</button>
+        </div>
+      </section>
+
+      <section id="completed-menu" class="menu-card hidden" aria-label="Level Completed">
+        <h2 class="menu-title">Level Completed</h2>
+        <p class="menu-subtitle">You charted this sector of the sunken stars!</p>
+        <div class="menu-buttons">
+          <button id="btn-next-level" class="menu-btn primary" type="button">Next Level</button>
+          <button id="btn-completed-menu" class="menu-btn secondary" type="button">Main Menu</button>
+        </div>
+      </section>
     </div>
   </main>
 
   <script src="js/background.js" defer></script>
   <script src="js/input.js" defer></script>
   <script src="js/player.js" defer></script>
+  <script src="js/gameState.js" defer></script>
   <script src="js/menu.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>

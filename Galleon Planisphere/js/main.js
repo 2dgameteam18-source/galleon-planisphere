@@ -63,8 +63,11 @@ const renderer = {
     background.update(deltaTime, this.width, this.height);
     background.render(this.ctx, this.width, this.height);
 
-    if (menu.isPlaying()) {
+    if (gameState.isPlaying()) {
       player.update(deltaTime, this.width, this.height, input);
+    }
+
+    if (!gameState.isMenu()) {
       player.render(this.ctx);
     }
   },
