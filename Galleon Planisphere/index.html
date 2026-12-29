@@ -13,11 +13,42 @@
 
   <main id="app" class="app-container">
     <canvas id="game-canvas" aria-label="Galleon Planisphere Game Canvas"></canvas>
+
+    <div id="menu-overlay" class="menu-overlay">
+      <section id="main-menu" class="menu-card" aria-label="Main Menu">
+        <h2 class="menu-title">Galleon Planisphere</h2>
+        <p class="menu-subtitle">Chart the sunken stars</p>
+        <div class="menu-buttons">
+          <button id="btn-start" class="menu-btn primary" type="button">Start</button>
+          <button id="btn-levels" class="menu-btn" type="button">Level Selection</button>
+          <button id="btn-exit" class="menu-btn" type="button">Exit</button>
+        </div>
+      </section>
+
+      <section id="level-menu" class="menu-card hidden" aria-label="Level Selection">
+        <h2 class="menu-title">Select Level</h2>
+        <div class="menu-buttons">
+          <button class="menu-btn level-btn" data-level="1" type="button">1. Sunken Deck</button>
+          <button class="menu-btn level-btn" data-level="2" type="button">2. Abyssal Trench</button>
+          <button class="menu-btn level-btn" data-level="3" type="button">3. Cosmic Reef</button>
+          <button id="btn-back" class="menu-btn secondary" type="button">Back</button>
+        </div>
+      </section>
+
+      <section id="exit-screen" class="menu-card hidden" aria-label="Exit Screen">
+        <h2 class="menu-title">Voyage Ended</h2>
+        <p class="menu-subtitle">Thanks for playing Galleon Planisphere.</p>
+        <div class="menu-buttons">
+          <button id="btn-return" class="menu-btn primary" type="button">Return to Menu</button>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script src="js/background.js" defer></script>
   <script src="js/input.js" defer></script>
   <script src="js/player.js" defer></script>
+  <script src="js/menu.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

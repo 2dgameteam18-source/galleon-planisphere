@@ -36,6 +36,7 @@ body {
 }
 
 .app-container {
+  position: relative;
   flex: 1;
   display: flex;
   align-items: center;
@@ -49,4 +50,83 @@ body {
   background-color: #060b19;
   border: 1px solid rgba(56, 189, 248, 0.25);
   box-shadow: 0 0 24px rgba(0, 0, 0, 0.6);
+}
+
+.menu-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 6, 18, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.menu-overlay.hidden,
+.menu-card.hidden {
+  display: none;
+}
+
+.menu-card {
+  width: min(90vw, 360px);
+  padding: 2rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.menu-title {
+  font-size: 1.75rem;
+  color: var(--accent-color);
+  margin-bottom: 0.35rem;
+}
+
+.menu-subtitle {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.menu-btn {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.menu-btn:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--accent-color);
+}
+
+.menu-btn:active {
+  transform: scale(0.98);
+}
+
+.menu-btn.primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.menu-btn.primary:hover {
+  background: #0369a1;
+}
+
+.menu-btn.secondary {
+  margin-top: 0.25rem;
+  color: #cbd5e1;
 }
