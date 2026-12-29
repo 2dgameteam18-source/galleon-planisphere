@@ -4,9 +4,11 @@
 
 const ballastManager = {
   obstacles: [],
+  speedMultiplier: 1,
 
   init(width, height) {
     const deckY = height * 0.78 - 12;
+    this.speedMultiplier = 1;
 
     this.obstacles = [
       {
@@ -32,9 +34,31 @@ const ballastManager = {
     ];
   },
 
+  setSpeedMultiplier(multiplier) {
+    this.speedMultiplier = Math.max(0, multiplier);
+  },
+
+  setObstacleSpeed(index, speed) {
+    if (this.obstacles[index]) {
+      this.obstacles[index].speed = Math.max(0, speed);
+    }
+  },
+
+  setObstacleBounds(index, minX, maxX) {
+    const obs = this.obstacles[index];
+    if (!obs) return;
+    obs.minX = minX;
+    obs.maxX = maxX;
+    obs.x = Math.max(minX, Math.min(maxX, obs.x));
+  },
+
+  reverseDirection(obs) {
+    obs.direction *= -1;
+  },
+
   update(deltaTime) {
     for (const obs of this.obstacles) {
-      const vx = obs.speed * obs.direction;
+      const vx = obs.speed * this.speedMultiplier * obs.direction;
       obs.x += vx * deltaTime;
 
       if (obs.x <= obs.minX) {
