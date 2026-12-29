@@ -25,6 +25,8 @@ const renderer = {
     this.resize();
     background.init(this.width, this.height);
     planisphere.init(this.width, this.height);
+    portal.init(this.width, this.height);
+    level1.init(this.width, this.height);
     player.init(this.width, this.height);
     input.init(this.canvas);
     menu.init();
@@ -32,6 +34,8 @@ const renderer = {
       this.resize();
       background.init(this.width, this.height);
       planisphere.init(this.width, this.height);
+      portal.init(this.width, this.height);
+      level1.init(this.width, this.height);
       player.init(this.width, this.height);
     });
 
@@ -64,13 +68,18 @@ const renderer = {
     this.clear();
     background.update(deltaTime, this.width, this.height);
     background.render(this.ctx, this.width, this.height);
+    portal.update(deltaTime);
 
     if (gameState.isPlaying()) {
       planisphere.update(deltaTime);
       player.update(deltaTime, this.width, this.height, input);
+      if (gameState.level === 1) {
+        level1.update(deltaTime, player);
+      }
     }
 
     if (!gameState.isMenu()) {
+      portal.render(this.ctx);
       if (gameState.level === 1) {
         level1.render(this.ctx, this.width, this.height);
       }
