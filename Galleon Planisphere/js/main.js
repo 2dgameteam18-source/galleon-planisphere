@@ -30,6 +30,7 @@ const renderer = {
     level1.init(this.width, this.height);
     player.init(this.width, this.height);
     input.init(this.canvas);
+    audio.init();
     menu.init();
     window.addEventListener("resize", () => {
       this.resize();

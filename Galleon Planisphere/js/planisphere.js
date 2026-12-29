@@ -79,6 +79,7 @@ const planisphere = {
 
     const step = (Math.PI * 2) / ring.symbols.length;
     ring.targetAngle += direction * step;
+    audio.playRingRotate();
 
     // Transfer synchronized counter-rotation to neighbouring coupled ring
     this.transferRotation(ringIndex, direction);

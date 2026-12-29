@@ -28,6 +28,7 @@ const portal = {
     if (this.isOpen) return;
     this.isOpen = true;
     this.spawnBurst(24);
+    audio.playPortalOpen();
   },
 
   spawnBurst(count) {

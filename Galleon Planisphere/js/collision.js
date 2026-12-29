@@ -47,6 +47,7 @@ const collision = {
 
     // Set brief invulnerability cooldown
     playerObj.hitCooldown = 0.65;
+    audio.playHit();
 
     // Knockback away from the cannon ballast
     const playerCenterX = playerObj.x + playerObj.width / 2;

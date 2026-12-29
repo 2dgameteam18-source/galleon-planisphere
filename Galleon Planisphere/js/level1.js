@@ -31,6 +31,7 @@ const level1 = {
       if (dist < shard.radius + playerObj.width * 0.45) {
         shard.collected = true;
         this.shardsCollected++;
+        audio.playShardCollect();
       }
     }
 
